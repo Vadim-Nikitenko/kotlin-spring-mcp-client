@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: mcp-client-example
+  ai:
+    mcp:
+      client:
+        request-timeout: 60s
+        toolcallback:
+          enabled: true
+        sse:
+          connections:
+            mcp-server-example:
+              url: http://localhost:8081
+              sse-endpoint: /sse
+              messages-endpoint: /mcp/message
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
+
+ai:
+  model: llama3.1:8b
